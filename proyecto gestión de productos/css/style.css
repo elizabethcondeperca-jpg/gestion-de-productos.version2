@@ -1,0 +1,785 @@
+:root{
+    --color-principal:#5B21B6;
+    --color-secundario:#8B5CF6;
+    --color-terciario:#C4B5FD;
+    --color-fondo:#F5F3FF;
+    --color-card:#FFFFFF;
+    --color-texto:#312E81;
+    --color-gris:#6B7280;
+    --color-blanco:#FFFFFF;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:
+        linear-gradient(
+            180deg,
+            #F8F6FF,
+            #EEE9FF
+        );
+    color:var(--color-texto);
+    min-height:100vh;
+    font-family:
+        "Segoe UI",
+        sans-serif;
+}
+
+/* =========================
+   PANTALLA DE CARGA
+========================= */
+#pantalla-carga{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+        linear-gradient(
+            135deg,
+            #3F1D9B,
+            #6D28D9,
+            #8B5CF6
+        );
+    z-index:9999;
+    transition:1s;
+}
+
+.contenido-carga{
+    text-align:center;
+    color:white;
+    animation:aparecer 1.2s ease;
+}
+
+.logo-carga{
+    width:160px;
+    margin-bottom:20px;
+    animation:
+        zoomLogo 1.5s ease,
+        flotarLogo 2.5s ease infinite 1.5s;
+}
+
+.contenido-carga h1{
+    font-size:45px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.contenido-carga p{
+    font-size:18px;
+    opacity:.9;
+}
+
+.ocultar-carga{
+    opacity:0;
+    pointer-events:none;
+}
+
+/* =========================
+   ACCESO
+========================= */
+#contenedor-acceso{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.tarjeta-acceso{
+    width:100%;
+    max-width:520px;
+    border:none;
+    border-radius:24px;
+    padding:40px;
+    background:white;
+    box-shadow:
+        0 20px 45px
+        rgba(91,33,182,.18);
+}
+
+.tarjeta-acceso h2{
+    color:var(--color-principal);
+    font-weight:bold;
+    margin-bottom:30px;
+}
+
+#contenedor-formulario{
+    display:none;
+    margin-top:20px;
+}
+
+#contenedor-formulario.mostrar-formulario{
+    display:block !important;
+    animation:aparecerFormulario .45s;
+}
+
+.ocultar-opciones{
+    display:none;
+}
+
+.selector-formulario{
+    display:flex;
+    gap:15px;
+}
+
+.btn-volver{
+    margin-top:15px;
+}
+
+/* =========================
+   BOTONES
+========================= */
+.btn{
+    border-radius:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn-dark{
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-principal),
+            var(--color-secundario)
+        );
+    border:none;
+}
+
+.btn-dark:hover{
+    transform:translateY(-2px);
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-secundario),
+            #A78BFA
+        );
+}
+.btn-outline-secondary{
+    border-radius:12px;
+}
+
+.btn-outline-warning,
+.btn-outline-danger,
+.btn-outline-primary{
+    border-radius:10px;
+}
+
+/* =========================
+   FORMULARIOS
+========================= */
+.form-control,
+.form-select,
+textarea{
+    border-radius:12px;
+    border:1px solid #DDD;
+    padding:12px;
+}
+
+.form-control:focus,
+.form-select:focus,
+textarea:focus{
+    border-color:var(--color-secundario);
+    box-shadow:
+        0 0 12px
+        rgba(139,92,246,.25);
+}
+
+/* =========================
+   FOOTER
+========================= */
+#pie-pagina{
+    display:none;
+    text-align:center;
+    padding:45px;
+    margin-top:70px;
+    background:white;
+    border-top:1px solid #EEE;
+}
+
+.logo-footer{
+    width:75px;
+    margin-bottom:15px;
+}
+footer h4{
+    color:var(--color-principal);
+    font-weight:bold;
+}
+footer small{
+    color:gray;
+}
+/* =========================
+   PANEL PRINCIPAL
+========================= */
+#panel-principal{
+    display:none;
+    min-height:100vh;
+    padding:35px;
+}
+
+.barra-superior{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--color-card);
+    padding:18px 25px;
+    border-radius:18px;
+    margin-bottom:30px;
+    box-shadow:
+        0 10px 25px
+        rgba(91,33,182,.08);
+}
+
+.barra-superior h3{
+    margin:0;
+    font-weight:bold;
+    color:var(--color-principal);
+}
+
+/* =========================
+   BIENVENIDA
+========================= */
+.tarjeta-bienvenida{
+    border:none;
+    border-radius:22px;
+    padding:35px;
+    margin-bottom:30px;
+    background:
+        linear-gradient(
+            135deg,
+            #5B21B6,
+            #7C3AED
+        );
+    color:white;
+    box-shadow:
+        0 20px 40px
+        rgba(91,33,182,.25);
+}
+
+.tarjeta-bienvenida h2{
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.tarjeta-bienvenida p{
+    font-size:17px;
+    margin-bottom:8px;
+}
+
+/* =========================
+   TARJETAS PRINCIPALES
+========================= */
+.contenedor-tarjetas{
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+    margin-bottom:35px;
+}
+
+.tarjeta-opcion{
+    border:none;
+    border-radius:20px;
+    padding:35px;
+    background:white;
+    cursor:pointer;
+    transition:.35s;
+    box-shadow:
+        0 12px 30px
+        rgba(0,0,0,.08);
+}
+
+.tarjeta-opcion h4{
+    font-size:25px;
+    margin-bottom:20px;
+    font-weight:bold;
+}
+
+.tarjeta-opcion p{
+    font-size:20px;
+    color:gray;
+}
+
+.tarjeta-opcion:hover{
+    transform:
+        translateY(-8px)
+        scale(1.02);
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-principal),
+            var(--color-secundario)
+        );
+    color:white;
+}
+
+.tarjeta-opcion:hover p{
+    color:white;
+}
+
+/* =========================
+   TODAS LAS VISTAS
+========================= */
+#vista-dashboard,
+#vista-categorias,
+#vista-productos,
+#vista-perfil,
+#vista-configuracion{
+    margin-top:35px;
+}
+
+.card{
+    border:none;
+    border-radius:20px;
+    box-shadow:
+        0 12px 30px
+        rgba(0,0,0,.08);
+}
+
+.card-body{
+    padding:30px;
+}
+
+.card h3,
+.card h4{
+    color:var(--color-principal);
+    font-weight:bold;
+}
+
+hr{
+    margin:20px 0;
+    border-top:1px solid #DDD;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+#ultimas-categorias .card{
+    transition:.3s;
+    border-left:
+        6px solid
+        var(--color-principal);
+}
+
+#ultimas-categorias .card:hover{
+    transform:translateX(8px);
+}
+
+#ultimas-categorias .card-body{
+    font-size:18px;
+    font-weight:600;
+}
+
+/* =========================
+   ALERTAS
+========================= */
+.alert{
+    border:none;
+    border-radius:15px;
+    padding:20px;
+}
+
+/* =========================
+   INPUT BUSCADOR
+========================= */
+#buscar-producto{
+    margin-top:15px;
+    margin-bottom:25px;
+}
+
+/* =========================
+   BOTÓN MENÚ
+========================= */
+#btn-menu{
+    font-size:22px;
+    width:55px;
+    height:55px;
+    border-radius:15px;
+}
+/* =========================
+   MENÚ LATERAL
+========================= */
+#fondo-menu{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.45);
+    backdrop-filter:blur(3px);
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+    z-index:900;
+}
+
+#fondo-menu.activo{
+    opacity:1;
+    visibility:visible;
+}
+
+#menu-lateral{
+    position:fixed;
+    top:0;
+    left:-320px;
+    width:300px;
+    height:100vh;
+    background:linear-gradient(
+        180deg,
+        #5B21B6,
+        #7C3AED
+    );
+    color:white;
+    padding:30px;
+    transition:.35s;
+    z-index:1000;
+    box-shadow:
+        5px 0 25px
+        rgba(0,0,0,.25);
+}
+
+#menu-lateral.abierto{
+    left:0;
+}
+
+.encabezado-menu{
+    text-align:center;
+}
+
+.logo-menu{
+    width:95px;
+    margin-bottom:15px;
+}
+
+.encabezado-menu h4{
+    color:white;
+    font-weight:bold;
+}
+
+.opcion-menu{
+    width:100%;
+    border:none;
+    background:transparent;
+    color:white;
+    text-align:left;
+    padding:14px 18px;
+    border-radius:14px;
+    margin-bottom:10px;
+    transition:.3s;
+    font-size:16px;
+}
+
+.opcion-menu:hover{
+    background:rgba(255,255,255,.15);
+    transform:translateX(8px);
+}
+
+.cerrar-sesion{
+    color:#FFD5D5;
+    font-weight:bold;
+}
+
+/* =========================
+   PERFIL
+========================= */
+#vista-perfil p{
+    background:#F8F6FF;
+    padding:16px;
+    border-radius:14px;
+    margin-bottom:14px;
+    border-left:5px solid var(--color-principal);
+    font-size:17px;
+}
+
+#vista-perfil strong{
+    color:var(--color-principal);
+}
+
+/* =========================
+   CONFIGURACIÓN
+========================= */
+#vista-configuracion button{
+    padding:14px;
+    font-size:17px;
+    border-radius:14px;
+}
+
+/* =========================
+   TARJETAS CATEGORÍAS
+========================= */
+.categoria{
+    border:none;
+    border-radius:18px;
+    transition:.3s;
+    overflow:hidden;
+}
+
+.categoria:hover{
+    transform:translateY(-6px);
+    box-shadow:
+        0 18px 35px
+        rgba(91,33,182,.18);
+}
+
+.categoria h5{
+    color:var(--color-principal);
+    font-weight:bold;
+}
+
+.categoria p{
+    margin-top:10px;
+}
+
+.categoria .btn{
+    border-radius:10px;
+}
+
+/* =========================
+   PRODUCTOS
+========================= */
+#lista-productos .card{
+    border:none;
+    border-radius:18px;
+    transition:.3s;
+}
+
+#lista-productos .card:hover{
+    transform:translateY(-6px);
+    box-shadow:
+        0 18px 35px
+        rgba(91,33,182,.18);
+}
+
+#lista-productos h5{
+    color:var(--color-principal);
+    font-weight:bold;
+}
+
+.badge{
+    font-size:14px;
+    padding:10px 14px;
+    border-radius:30px;
+}
+
+.text-success{
+    font-size:25px;
+    font-weight:bold;
+}
+
+/* =========================
+   MODALES
+========================= */
+.modal-content{
+    border:none;
+    border-radius:22px;
+    overflow:hidden;
+}
+
+.modal-header{
+    background:
+        linear-gradient(
+            135deg,
+            var(--color-principal),
+            var(--color-secundario)
+        );
+    color:white;
+    border:none;
+}
+.modal-header h5{
+    color:white;
+    font-weight:bold;
+}
+
+.modal-body{
+    padding:30px;
+}
+
+.btn-close{
+    filter:invert(1);
+}
+/* =========================
+   MODO OSCURO
+========================= */
+.modo-oscuro{
+    background:#121212;
+    color:white;
+}
+.modo-oscuro .barra-superior,
+.modo-oscuro .card,
+.modo-oscuro .tarjeta-opcion{
+    background:#1f1f1f;
+    color:white;
+    box-shadow:
+        0 10px 25px
+        rgba(0,0,0,.45);
+}
+
+.modo-oscuro .tarjeta-bienvenida{
+    background:
+        linear-gradient(
+            135deg,
+            #312E81,
+            #5B21B6
+        );
+}
+
+.modo-oscuro h2,
+.modo-oscuro h3,
+.modo-oscuro h4,
+.modo-oscuro h5{
+    color:#C4B5FD;
+}
+
+.modo-oscuro strong{
+    color:#DDD6FE;
+}
+.modo-oscuro hr{
+    border-color:#444;
+}
+
+.modo-oscuro .form-control,
+.modo-oscuro .form-select,
+.modo-oscuro textarea{
+    background:#2d2d2d;
+    color:white;
+    border:1px solid #555;
+}
+
+.modo-oscuro .form-control::placeholder{
+    color:#AAA;
+}
+
+.modo-oscuro .modal-content{
+    background:#202020;
+    color:white;
+}
+
+.modo-oscuro .alert{
+    background:#2B2B2B;
+    color:white;
+}
+
+.modo-oscuro #vista-perfil p{
+    background:#2a2a2a;
+}
+
+.modo-oscuro footer{
+    color:white;
+}
+/* =========================
+   FOOTER MODO OSCURO
+========================= */
+.modo-oscuro #pie-pagina{
+    background:#181818;
+    color:white;
+    border-top:1px solid #333;
+}
+.modo-oscuro #pie-pagina h4{
+    color:#C4B5FD;
+}
+.modo-oscuro #pie-pagina p,
+.modo-oscuro #pie-pagina small{
+    color:#D1D5DB;
+}
+.modo-oscuro .logo-footer{
+    filter:
+        brightness(1.15)
+        drop-shadow(
+            0 0 8px
+            rgba(255,255,255,.15)
+        );
+}
+
+/* =========================
+   EFECTOS
+========================= */
+html{
+    scroll-behavior:smooth;
+}
+button{
+    transition:.25s;
+}
+button:active{
+    transform:scale(.97);
+}
+input:focus,
+textarea:focus,
+select:focus{
+    box-shadow:
+        0 0 0 .25rem
+        rgba(123,44,191,.25)!important;
+}
+
+::selection{
+    background:#7B2CBF;
+    color:white;
+}
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:992px){
+    #panel-principal{
+        padding:20px;
+    }
+    .barra-superior{
+        padding:15px;
+    }
+    .tarjeta-bienvenida{
+        padding:25px;
+    }
+}
+
+@media(max-width:768px){
+    .barra-superior{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+    .contenedor-tarjetas{
+        grid-template-columns:1fr;
+    }
+
+    #menu-lateral{
+        width:260px;
+    }
+
+    .card-body{
+        padding:22px;
+    }
+
+    .tarjeta-opcion{
+        padding:25px;
+    }
+    .tarjeta-bienvenida h2{
+        font-size:26px;
+    }
+}
+
+@media(max-width:576px){
+    #panel-principal{
+        padding:15px;
+    }
+
+    .tarjeta-acceso{
+        padding:20px;
+    }
+    .tarjeta-bienvenida{
+        padding:20px;
+    }
+
+    .logo-carga{
+        width:110px;
+    }
+    .logo-footer{
+        width:60px;
+    }
+
+    .card-body{
+        padding:18px;
+    }
+
+    .btn{
+        width:100%;
+    }
+}
